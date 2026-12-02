@@ -83,14 +83,14 @@ volatile CodefreeCommStatus_t codefree_commStatus =
     CODEFREE_COMM_STATUS_INACTIVE;
 
 static CodefreeComm_ReadCallback_t codefree_comm_appCallback = NULL;
-static uint32_t readStartTime = 0;
-
-static bool writePending = false;
-static bool readPending = false;
 /* readStartTime is set when the read is first offered to the port. Retries
  * after a port rejection do not restart it, so a read that the port keeps
  * rejecting also ends with TIMEOUT. */
-static bool readStarted = false;
+static uint32_t readStartTime = 0;
+static bool readStarted = false; /* readStartTime is set for this read */
+
+static bool writePending = false;
+static bool readPending = false;
 static bool lastSentWasWrite = false;
 static volatile bool frameEndValid = false;
 static volatile uint32_t lastFrameEndTime = 0;
