@@ -47,8 +47,16 @@
  * N ms is only certain once the counter has advanced by N + 1: the real time
  * is N..N+1 ms (plus the background handler call period). */
 
-/* Slave response timeout [ms], measured from the start of the read request. */
+/* Each default below emits a warning naming the line to add to
+ * codefree_comm_config.h (see template/codefree_comm_config.h), so a missing
+ * setting does not go unnoticed. */
+
+/* Slave response timeout [ms], measured from the start of the read request.
+ * Example for codefree_comm_config.h:
+ *   #define CODEFREE_COMM_RECEIVE_TIMEOUT_MS 10 */
 #ifndef CODEFREE_COMM_RECEIVE_TIMEOUT_MS
+#warning                                                                       \
+    "CODEFREE_COMM_RECEIVE_TIMEOUT_MS not defined in codefree_comm_config.h, using default 10 ms. Add e.g.: #define CODEFREE_COMM_RECEIVE_TIMEOUT_MS 10"
 #define CODEFREE_COMM_RECEIVE_TIMEOUT_MS 10u
 #endif
 
@@ -56,8 +64,12 @@
  * next. The MLX80339 computes the CRC of a read response over the previous
  * (write) address byte, or changes the payload after computing the CRC, when
  * a read follows a write too quickly. Measured (I2C, motor running): errors up
- * to ~205 us bus idle, none from ~225 us. Set to 0 to disable. */
+ * to ~205 us bus idle, none from ~225 us. Set to 0 to disable.
+ * Example for codefree_comm_config.h:
+ *   #define CODEFREE_COMM_MIN_FRAME_GAP_MS 1 */
 #ifndef CODEFREE_COMM_MIN_FRAME_GAP_MS
+#warning                                                                       \
+    "CODEFREE_COMM_MIN_FRAME_GAP_MS not defined in codefree_comm_config.h, using default 1 ms. Add e.g.: #define CODEFREE_COMM_MIN_FRAME_GAP_MS 1"
 #define CODEFREE_COMM_MIN_FRAME_GAP_MS 1u
 #endif
 
